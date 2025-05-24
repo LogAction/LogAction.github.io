@@ -7,8 +7,6 @@ title: "LogAction: Consistent Cross-system Anomaly Detection through Logs via Ac
 authors: |
     Anonymous Submission
 
-code: |
-    https://anonymous.4open.science/
 # video: |
 #     https://youtu.be/IFFLb5mgzY0
 ---
