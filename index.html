@@ -18,7 +18,7 @@
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
     <link rel="stylesheet" href="./static/css/index.css">
-    <link rel="icon" href="./static/images/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script defer src="./static/js/fontawesome.all.min.js"></script>
@@ -38,7 +38,7 @@
                     <div class="is-size-5 publication-authors">
                         <div class="is-size-4 publication-authors">
             <span style="font-size: 20px;">
-                <a href="https://chiming-duan.github.io" target="_blank">Chiming Duan</a><sup>1</sup>, Minghua He<sup>1</sup>, Pei Xiao<sup>1</sup>, Tong Jia<sup>1</sup>, Xin Zhang<sup>2</sup>, Zhewei Zhong<sup>2</sup>, Xiang Luo<sup>2</sup>, Yan Niu<sup>2</sup>, Lingzhe Zhang<sup>1</sup>, Yifan Wu<sup>1</sup>, Siyu Yu<sup>1</sup>, Weijie Hong<sup>1</sup>, Ying Li<sup>1</sup> and Gang Huang<sup>1</sup>
+                Chiming Duan<sup>1</sup>, Minghua He<sup>1</sup>, Pei Xiao<sup>1</sup>, Tong Jia<sup>1</sup>, Xin Zhang<sup>2</sup>, Zhewei Zhong<sup>2</sup>, Xiang Luo<sup>2</sup>, Yan Niu<sup>2</sup>, Lingzhe Zhang<sup>1</sup>, Siyu Yu<sup>1</sup>, Yifan Wu<sup>1</sup>, Weijie Hong<sup>1</sup>, Ying Li<sup>1</sup> and Gang Huang<sup>1</sup>
             </span>
             <div style="font-size: 20px;">
                 <sup>1</sup>Peking University, <sup>2</sup>Bytedance
@@ -655,7 +655,7 @@
                 distribution gaps, achieving high-performance cross-system anomaly detection with minimal human labeling
                 efforts.
             </h2>
-            <img src="static/image/overview.png" alt="BUFFET teaser.">
+            <img src="static/image/overview.png" alt="LogAction pipeline for log parsing, encoding and active domain adaptation">
         </div>
     </div>
 </section>
@@ -744,7 +744,7 @@
                     that can be transferred from one system to another.
                 </div>
                 <div align="center">
-                    <img src="/static/image/bgl_thu.png" alt="Hierarchical UCB" style="width: 60%;">
+                    <img src="/static/image/bgl_thu.png" alt="BGL and Thunderbird logs reporting the same missing file or directory error" style="width: 60%;">
                 </div>
             </div>
         </div>
@@ -781,7 +781,7 @@
                         </li>
                     </ul>
                     <div align="center">
-                        <img src="/static/image/Encoder.jpg" alt="Hierarchical UCB">
+                        <img src="/static/image/Encoder.jpg" alt="Contrastive learning across systems and the LSTM encoder architecture">
 
                     </div>
                 </div>
@@ -810,29 +810,30 @@
                 <div class="content has-text-justified">
                     <h3 class="title is-4">Ablations</h3>
                     <p>
-                        All components play important roles to improve performance of <span style="color: red"><b>LogAction</b></span>.
+                        Across the six transfer directions, <span style="color: red"><b>LogAction</b></span> achieved
+                        the highest mean F1 score. For Thunderbird &rarr; ZooKeeper, the variant without
+                        uncertainty-based sampling achieved the highest F1 score.
                     </p>
                     <img src="static/image/ablations.png" alt="ablations">
                 </div>
                 <div class="content has-text-justified">
                     <h3 class="title is-4">Parameter Sensitivity Analysis</h3>
                     <p>
-                        <span style="color: red"><b>LogAction</b></span> demonstrates relatively stable performance when
-                        the param fluctuates.
+                        The mean F1 score of <span style="color: red"><b>LogAction</b></span> rose most sharply as the
+                        labeled fraction of the target sample pool increased from 0% to 1%. The mean leveled off
+                        between 4% and 5%, although the trend varied across transfer directions.
                     </p>
                     <img src="static/image/rate.png" alt="results">
                 </div>
                 <div class="content has-text-justified">
                     <h3 class="title is-4">Visualization</h3>
                     <p>
-                        We use t-SNE to visualize data distributions of logs before and after encoding. As shown in
-                        figure, blue/red represent normal/anomalous logs, and triangles/circles denote source/target
-                        systems. Before encoding, source and target logs (normal/anomalous) form separate clusters,
-                        showing distinct distributions. After encoding, clusters of both systems' normal and anomalous
-                        logs converge, indicating reduced distribution gaps and improved alignment.
+                        The four t-SNE plots compare log vectors produced by BERT, LogTAD, MetaLog and LogAction
+                        for BGL &rarr; Thunderbird. Squares represent the source system (BGL) and triangles represent
+                        the target system (Thunderbird). Blue indicates normal logs and red indicates anomalous logs.
                     </p>
                     <div align="center">
-                        <img src="/static/image/vis.png" alt="Hierarchical UCB" style="width: 60%;">
+                        <img src="/static/image/vis.png" alt="BGL and Thunderbird log vectors projected with t-SNE for BERT, LogTAD, MetaLog and LogAction" style="width: 60%;">
                     </div>
                 </div>
             </div>
